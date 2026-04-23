@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTS SI - 12 Product Knowledge Aulia E-Pos Executive Exploration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --accent: #f59e0b;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(30, 41, 59, 0.8);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg); 
+            color: var(--text); 
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Elements --- */
+        .top-bar { 
+            background: #000; color: var(--primary); 
+            padding: 8px 8%; font-size: 0.75rem; 
+            text-align: right; font-family: monospace;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 20px 8%; position: sticky; top: 0; 
+            background: var(--glass); backdrop-filter: blur(12px); 
+            z-index: 1000; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+        .logo span { color: var(--accent); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { text-decoration: none; color: var(--text-dim); font-weight: 600; font-size: 0.9rem; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* --- Header --- */
+        header { 
+            height: 75vh; display: flex; flex-direction: column; 
+            justify-content: center; align-items: center; text-align: center; 
+            padding: 0 10%; background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent);
+        }
+        .badge { background: rgba(59, 130, 246, 0.15); color: var(--primary); padding: 6px 16px; border-radius: 30px; font-weight: 700; font-size: 0.8rem; margin-bottom: 20px; border: 1px solid rgba(59,130,246,0.3); }
+        header h1 { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 20px; }
+        header h1 span { color: var(--primary); }
+        header p { max-width: 700px; color: var(--text-dim); font-size: 1.1rem; margin-bottom: 30px; }
+
+        /* --- Layout --- */
+        .container { padding: 80px 8%; max-width: 1300px; margin: auto; }
+        .section-box { margin-bottom: 100px; }
+        .section-title { margin-bottom: 50px; }
+        .section-title h2 { font-size: 2.2rem; border-left: 6px solid var(--primary); padding-left: 20px; margin-bottom: 10px; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+
+        .card { 
+            background: var(--card); padding: 40px; border-radius: 24px; 
+            border: 1px solid rgba(255,255,255,0.05); transition: 0.4s;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--primary); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+
+        /* --- Pricing Table --- */
+        .price-card { text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .price-card.promo { border: 2px solid var(--primary); background: rgba(59,130,246,0.05); }
+        .price-card.premium { border: 2px solid var(--accent); }
+        .amt { font-size: 2.2rem; font-weight: 800; color: var(--primary); margin: 20px 0; }
+        .amt span { font-size: 1rem; color: var(--text-dim); }
+        .price-card.premium .amt { color: var(--accent); }
+
+        /* --- Features & Testi --- */
+        .feat-list { list-style: none; margin: 20px 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        .feat-list li { margin-bottom: 12px; padding-left: 25px; position: relative; }
+        .feat-list li::before { content: '✓'; position: absolute; left: 0; color: var(--primary); font-weight: 800; }
+        
+        .testi-item { background: rgba(255,255,255,0.02); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .stars { color: var(--accent); margin-bottom: 15px; }
+        .user { display: flex; align-items: center; gap: 15px; margin-top: 20px; }
+        .user .av { width: 40px; height: 40px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+        /* --- Contact --- */
+        .c-box { background: #0b0f1a; padding: 25px; border-radius: 15px; margin-bottom: 15px; border-left: 4px solid var(--primary); }
+        .c-box strong { display: block; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; }
+
+        /* --- Image Container --- */
+        .img-container { 
+            width: 100%; 
+            background: #0b0f1a; 
+            border-radius: 15px; 
+            margin: 20px 0; 
+            border: 2px solid #334155; 
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .img-container img { 
+            max-width: 100%; 
+            height: auto; 
+            display: block;
+            transition: 0.3s;
+        }
+        .img-container img:hover { transform: scale(1.05); }
+
+        .wa-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; padding: 15px 25px; border-radius: 50px; text-decoration: none; font-weight: 800; box-shadow: 0 10px 20px rgba(0,0,0,0.3); z-index: 2000; }
+
+        footer { text-align: center; padding: 60px; border-top: 1px solid rgba(255,255,255,0.05); }
+
+        @media (max-width: 768px) { .grid-2, .grid-3, .feat-list { grid-template-columns: 1fr; } header h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span id="live-clock">00:00:00</span> | <span class="status">Official Auliasoft Knowledge Base: Secure</span>
+    </div>
+
+    <nav>
+        <div class="logo">AULIA<span>SOFT</span></div>
+        <ul>
+            <li><a href="#brand">Brand</a></li>
+            <li><a href="#features">Fitur</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#testimonials">Testimoni</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </nav>
+
+    <header id="home">
+        <span class="badge">C. Business Domain: Modern POS & Inventory Solution</span>
+        <h1>Executive Exploration <br><span>Aulia E-Pos Online</span></h1>
+        <p>Eksplorasi mendalam 12 Product Knowledge resmi dari #auliasoft. Solusi cerdas manajemen Point of Sale berbasis Cloud yang presisi untuk digitalisasi UMKM Indonesia.</p>
+    </header>
+
+    <main class="container">
+        
+        <section id="brand" class="section-box">
+            <div class="section-title"><h2>Brand Identity & Audience Analysis</h2></div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Identitas Brand Aulia E-Pos</h3>
+                    <div class="img-container">
+                        <img src="Logo12.jpg" alt="Logo Resmi Aulia E-Pos">
+                    </div>
+                    <p>Membawa filosofi kemudahan (Ease of Use) dan efisiensi. Brand ini merepresentasikan solusi teknologi yang andal namun tetap terjangkau bagi pelaku bisnis.</p>
+                    <p style="margin-top: 10px;">Display aplikasi menggunakan skema warna modern yang nyaman dan navigasi intuitif agar kasir dapat bekerja lebih cepat.</p>
+                </div>
+                <div class="card">
+                    <h3>Analisis Target Audience</h3>
+                    <p>Fokus utama pada pelaku usaha mikro, kecil, dan menengah (UMKM) yang ingin digitalisasi sistem kasir mereka. Target spesifik meliputi:</p>
+                    <ul class="feat-list" style="grid-template-columns: 1fr; margin-top: 10px;">
+                        <li>Toko Kelontong & Minimarket Retail</li>
+                        <li>Cafe, Restoran, dan Kedai Kopi (F&B)</li>
+                        <li>Bengkel Kendaraan & Jasa Laundry</li>
+                        <li>Toko Baju/Butik</li>
+                    </ul>
+                    <p style="margin-top: 10px;">Dirancang untuk pemilik bisnis yang sibuk namun membutuhkan laporan stok dan keuangan yang akurat secara real-time.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="section-box">
+            <div class="section-title"><h2>Core Features & System UML</h2></div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>12 Fitur Utama (Product Features)</h3>
+                    <p>Aulia E-Pos menghadirkan ekosistem fitur lengkap:</p>
+                    <ul class="feat-list">
+                        <li>Login & Hak Akses User</li>
+                        <li>Manajemen Data Stok</li>
+                        <li>Input Pembelian Stok</li>
+                        <li>Transaksi Penjualan</li>
+                        <li>Stok Opname Digital</li>
+                        <li>Laporan Stok Real-time</li>
+                        <li>Laporan Pembelian</li>
+                        <li>Laporan Penjualan Detail</li>
+                        <li>Laporan Laba/Rugi</li>
+                        <li>Dashboard Monitoring</li>
+                        <li>Sinkronisasi Cloud (Premium)</li>
+                        <li>Manajemen Multi-cabang (Premium)</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Diagram Use Case UML Conceptual</h3>
+                    <div class="img-container">
+                        <img src="Diagram.PNG" alt="Diagram Use Case Aulia E-Pos">
+                    </div>
+                    <p>Diagram ini menggambarkan alur kerja sistem, di mana aktor (Kasir) fokus pada transaksi penjualan, aktor (Admin) mengelola data master stok, dan aktor (Owner) memantau laporan keuangan serta dashboard performa toko.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="section-box">
+            <div class="section-title"><h2>Pricing Plan & Roadmap Pengembangan</h2></div>
+            <div class="grid-3">
+                <div class="card price-card promo">
+                    <h3>VERSI PROMO</h3>
+                    <div class="amt">Rp 50.000 <span>/bln</span></div>
+                    <p>Level Roadmap: <b>Basic Entry</b></p>
+                    <p>Fokus pada transaksi kasir dasar untuk skala usaha kecil.</p>
+                </div>
+                <div class="card price-card">
+                    <h3>VERSI STANDAR</h3>
+                    <div class="amt">Rp 80.000 <span>/bln</span></div>
+                    <p>Level Roadmap: <b>Inventory Management</b></p>
+                    <p>Fokus manajemen stok mendalam untuk skala usaha menengah.</p>
+                </div>
+                <div class="card price-card premium">
+                    <h3>VERSI PREMIUM</h3>
+                    <div class="amt">Rp 120.000 <span>/bln</span></div>
+                    <p>Level Roadmap: <b>Enterprise Cloud</b></p>
+                    <p>Full fitur, multi-cabang, dan sinkronisasi cloud real-time.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="section-box">
+            <div class="section-title"><h2>Customer Voice & Tanggapan Produk</h2></div>
+            <div class="grid-3">
+                <div class="testi-item">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Aulia E-Pos sangat membantu usaha retail saya, laporannya sangat akurat!"</p>
+                    <div class="user"><div class="av">A</div> <strong>Andi - Retailer</strong></div>
+                </div>
+                <div class="testi-item">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p>"Harga standarnya sangat bersaing dengan fitur inventory yang lengkap."</p>
+                    <div class="user"><div class="av">S</div> <strong>Siti - Cafe Owner</strong></div>
+                </div>
+                <div class="testi-item">
+                    <div class="stars">⭐⭐⭐⭐★</div>
+                    <p>"Aplikasi kasir paling stabil yang pernah saya gunakan untuk bengkel."</p>
+                    <div class="user"><div class="av">R</div> <strong>Rahmat - Bengkel</strong></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-box">
+            <div class="section-title"><h2>Official Contact Auliasoft </h2></div>
+            <div class="grid-2">
+                <div>
+                    <div class="c-box"><strong>Telepon / WhatsApp Official</strong> 0812-5115-5114 (Hotline)</div>
+                    <div class="c-box"><strong>Email Support</strong> info@auliasoft.com</div>
+                    <div class="c-box"><strong>Official Website Resmi</strong> <a href="https://www.auliasoft.com" style="color:var(--primary); text-decoration:none;">www.auliasoft.com</a></div>
+                    <p style="margin-top: 15px; color: var(--text-dim); font-size: 0.9rem;">Bagian teknis (FAQs, Customization, Kompetitor, Produk Pelengkap, Kebijakan Testing/Order) disesuaikan dengan informasi resmi Auliasoft.</p>
+                </div>
+                <div class="card">
+                    <h3>Pesan Konsultasi</h3>
+                    <input type="text" placeholder="Nama Anda" style="width:100%; padding:10px; margin:10px 0; background:#0b0f1a; border:1px solid #334155; color:white; border-radius:8px;">
+                    <textarea placeholder="Pesan Anda" style="width:100%; padding:10px; background:#0b0f1a; border:1px solid #334155; color:white; border-radius:8px;" rows="4"></textarea>
+                    <button style="width:100%; background:var(--primary); color:white; border:none; padding:12px; margin-top:10px; border-radius:8px; font-weight:800; cursor:pointer;">Kirim Sekarang</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <a href="https://wa.me/6281251155114" class="wa-float" target="_blank">💬 Official WA Auliasoft</a>
+
+    <footer>
+        <p>Project UTS - <strong>Timothy</strong> - STMIK Banjarbaru</p>
+        <p style="font-size: 0.7rem; color: var(--text-dim); margin-top: 10px;">Data dikelola berdasarkan informasi resmi dari #auliasoft 2026</p>
+    </footer>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('live-clock').textContent = timeString;
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
